@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-English (en)
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Assets-English (en)
+  m_Data:
+    m_SerializedData: []
+  m_GUID: aef7ff1e555f7cb489f6729c29a7734c
+  m_SerializeEntries:
+  - m_GUID: 50f878e112f5c9f469180cf9ef3d1203
+    m_Address: Trivia Questions - EN
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-en
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 799efe940dc9b554bbb1dd817b92a217, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 68fd2950209178f47884990141c09563, type: 2}
+    - {fileID: 11400000, guid: 32dffb60b03a14b448026826e4cfbe72, type: 2}
+    - {fileID: 11400000, guid: 8329f4c2b92da7b4b804d0b3a7d52057, type: 2}

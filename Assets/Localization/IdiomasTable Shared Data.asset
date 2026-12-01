@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: IdiomasTable Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: IdiomasTable
+  m_TableCollectionNameGuidString: c93bc8889bba8344ebd1d33809222115
+  m_Entries:
+  - m_Id: 6322556928
+    m_Key: GameTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 31517741056
+    m_Key: PlayerNameLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 80834367488
+    m_Key: RoomNameLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 82696638464
+    m_Key: PlayerNameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 85439713280
+    m_Key: RoomNameText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474872451072
+    m_Key: JoinButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 478852845568
+    m_Key: CreateButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 803689107456
+    m_Key: StartGameButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1047109734400
+    m_Key: RoomNameTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1209878089728
+    m_Key: PregameMessageMasterText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1369228087296
+    m_Key: PregameMessageClientText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16563975131136
+    m_Key: ErrorText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 16566789509120
+    m_Key: ErrorButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34306841546752
+    m_Key: RankingLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34308951281664
+    m_Key: TotalRoundsText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34310821941248
+    m_Key: PlayerPositionsLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34847848042496
+    m_Key: FirstPlaceLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34851950071808
+    m_Key: SecondPlaceLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 34854265327616
+    m_Key: ThirdPlaceLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35913285144576
+    m_Key: StartNewGameButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 35916258906112
+    m_Key: LeaveSessionButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38722101481472
+    m_Key: IntroText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 38723980529664
+    m_Key: NewRoundText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 40640630657024
+    m_Key: WinnerText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 212534969405440
+    m_Key: PlayerNameInit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305299640193024
+    m_Key: QuestionLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305326819282944
+    m_Key: AnswerText_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305408268472320
+    m_Key: AnswerText_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305425045688320
+    m_Key: AnswerText_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 305443693563904
+    m_Key: AnswerText_4
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2600947571195379736
+  references:
+    version: 2
+    RefIds:
+    - rid: 2600947571195379736
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1793554108476
