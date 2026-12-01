@@ -141,6 +141,8 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
 
     int questionIndex;
 
+    MongoDBTest infoAccess = new MongoDBTest();
+
     public override void Spawned()
     {
         if (QuestionsAsked == 0)
@@ -411,6 +413,8 @@ public class TriviaManager : NetworkBehaviour, IStateAuthorityChanged
         {
             triviaMessageWinner.text = winners[0].PlayerName.Value + " " + triviaMessageWinner.text;
         }
+
+        infoAccess.SaveDataToDataBase(TriviaPlayer.LocalPlayer.PlayerName.Value, TriviaPlayer.LocalPlayer.Score);
 
         //// Sets the player expression based on who won.
         //if (winners.Contains(TriviaPlayer.LocalPlayer))
