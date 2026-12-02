@@ -1,15 +1,10 @@
-﻿using MongoDB.Bson;
+﻿using ExitGames.Client.Photon;
+using MongoDB.Bson;
 using MongoDB.Driver;
-using Mono.Cecil.Cil;
+using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
-
-
-public class PlayerInfo
-{
-    public string playerName {  get; set; }
-    public int playerScore { get; set; }
-}
 
 public class MongoDBTest : MonoBehaviour
 {
@@ -19,29 +14,62 @@ public class MongoDBTest : MonoBehaviour
     private IMongoDatabase db;
     private IMongoCollection<BsonDocument> collection;
 
-    List<PlayerInfo> playerInfoList;
-
     void Start()
     {
+        try
+        {
+            client = new MongoClient(MONGO_URI);
+            db = client.GetDatabase(DATABASE_NAME);
+            collection = db.GetCollection<BsonDocument>("QuizGameCollection");
 
-        client = new MongoClient(MONGO_URI);
-        db = client.GetDatabase(DATABASE_NAME);
-        collection = db.GetCollection<BsonDocument>("QuizGameCollection");
-
-        playerInfoList = new List<PlayerInfo>();
-
-        SaveDataToDataBase("player", 123);
-        ShowDataBaseInfo();
+            Debug.Log("Connection established!");
+        }
+        catch
+        {
+            Debug.Log("Conection to the server failed...");
+        }
     }
 
-    public async void SaveDataToDataBase(string playerName, int playerScore)
+    public async void SaveDataToDataBase(string playerName, string playerPassword)
     {
-        var document = new BsonDocument { { playerName, playerScore} };
+        var document = new BsonDocument { { "playerName", playerName }, { "playerPassword", playerPassword } };
         await collection.InsertOneAsync(document);
     }
 
-    public async void ShowDataBaseInfo()
+    public async Task<List<Login>> GetDataFromDB()
     {
-        var allPlayerInfo = collection.FindAsync(new BsonDocument());
+        var allDataInCollection = collection.FindAsync(new BsonDocument());
+        var dataAwaited = await allDataInCollection;
+
+        List<Login> loginData = new List<Login>();
+        foreach (var data in dataAwaited.ToList())
+        {
+            loginData.Add(Deserialize(data.ToString()));
+        }
+
+        return loginData;
+    }
+
+    private Login Deserialize(string rawJson)
+    {
+        //{ "_id" : ObjectId("6b1062534979d1e0909c0e05"), "playerName" : "test", "playerPassword" : "test" }
+        var loginData = new Login();
+
+        var stringWithoutID = rawJson.Substring(rawJson.IndexOf("Name") + 9);
+        var playerName = stringWithoutID.Substring(0, stringWithoutID.IndexOf(",") - 1);
+        stringWithoutID = rawJson.Substring(rawJson.IndexOf("Password") + 13);
+        var playerPassword = stringWithoutID.Substring(0, stringWithoutID.IndexOf("}") - 2);
+
+        loginData.playerName = playerName;
+        loginData.playerPassword = playerPassword;
+
+        return loginData;
+
+    }
+
+    public class Login
+    {
+        public string playerName {  get; set; }
+        public string playerPassword { get; set; }
     }
 }
