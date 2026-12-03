@@ -19,7 +19,7 @@ public class NewPlayerBD : MonoBehaviour
     {
         try
         {
-            bdGame.SaveDataToDataBase(playerName.text, playerPassword.text);
+            bdGame.SaveDataToDataBase(playerName.text, playerPassword.text, 0, 0);
             gameObject.SetActive(false);
             loginPanel.SetActive(true);
         }

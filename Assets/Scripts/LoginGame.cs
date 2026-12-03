@@ -8,6 +8,7 @@ public class LoginGame : MonoBehaviour
     [SerializeField] TMP_InputField playerName;
     [SerializeField] TMP_InputField playerPassword;
 
+    bool isPlayerExist = false;
 
     public void NewPlayerButton()
     {
@@ -22,23 +23,20 @@ public class LoginGame : MonoBehaviour
 
         foreach (var item in dataResult)
         {
-            if(item.playerName.Length == playerName.text.Length && item.playerPassword.Length == playerPassword.text.Length)
-            {
-                if (string.Compare(item.playerName, playerName.text) == 0)
-                {
-                    if (string.Compare(item.playerPassword, playerPassword.text) == 0)
-                    {
-                        Debug.Log("Login Successfull");
-                        gameObject.SetActive(false);
-                    }
-                }
-                else
-                {
-                    Debug.Log("Invalid user or password. Try again.");
-                    playerName.text = string.Empty;
-                    playerPassword.text = string.Empty;
-                }
-            }
+                if (string.Compare(item.playerName, playerName.text) == 0 && string.Compare(item.playerPassword, playerPassword.text) == 0)
+                    isPlayerExist = true;
+        }
+
+        if (isPlayerExist == true)
+        {
+            Debug.Log("Login Successfull");
+            gameObject.SetActive(false);
+        }
+        else
+        {
+            Debug.Log("Invalid user or password. Try again.");
+            playerName.text = string.Empty;
+            playerPassword.text = string.Empty;
         }
     }
 

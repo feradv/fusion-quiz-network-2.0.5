@@ -12,7 +12,7 @@ public class TriviaEndGamePlayer : MonoBehaviour
     [Tooltip("TextMesh that displays the winner's name.")]
     public TextMeshProUGUI displayName;
 
-    [Tooltip("TextMesh that displays the players's name.")]
+    [Tooltip("TextMesh that displays the players's score.")]
     public TextMeshProUGUI displayScore;
 
     [Tooltip("Image that displays the winner's avatar icon.")]

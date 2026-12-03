@@ -1,10 +1,10 @@
-﻿using ExitGames.Client.Photon;
-using MongoDB.Bson;
+﻿using MongoDB.Bson;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
+using WebSocketSharp;
 
 public class MongoDBTest : MonoBehaviour
 {
@@ -30,9 +30,9 @@ public class MongoDBTest : MonoBehaviour
         }
     }
 
-    public async void SaveDataToDataBase(string playerName, string playerPassword)
+    public async void SaveDataToDataBase(string playerName, string playerPassword, int playerMaxScore, int playerWins)
     {
-        var document = new BsonDocument { { "playerName", playerName }, { "playerPassword", playerPassword } };
+        var document = new BsonDocument { { "playerName", playerName }, { "playerPassword", playerPassword }, { "playerMaxScore", playerMaxScore }, { "playerWins", playerWins } };
         await collection.InsertOneAsync(document);
     }
 
@@ -52,16 +52,25 @@ public class MongoDBTest : MonoBehaviour
 
     private Login Deserialize(string rawJson)
     {
-        //{ "_id" : ObjectId("6b1062534979d1e0909c0e05"), "playerName" : "test", "playerPassword" : "test" }
+        //{ "_id" : ObjectId("6b11879f9c147430cc5e3b97"), "playerName" : "test", "playerPassword" : "test", "playerMaxScore" : 0, "playerWins" : 0 }
         var loginData = new Login();
 
         var stringWithoutID = rawJson.Substring(rawJson.IndexOf("Name") + 9);
         var playerName = stringWithoutID.Substring(0, stringWithoutID.IndexOf(",") - 1);
+        
         stringWithoutID = rawJson.Substring(rawJson.IndexOf("Password") + 13);
-        var playerPassword = stringWithoutID.Substring(0, stringWithoutID.IndexOf("}") - 2);
+        var playerPassword = stringWithoutID.Substring(0, stringWithoutID.IndexOf(",") - 1);
+        
+        stringWithoutID = rawJson.Substring(rawJson.IndexOf("Score") + 9);
+        var playerMaxScore = stringWithoutID.Substring(0, stringWithoutID.IndexOf(","));
+       
+        stringWithoutID = rawJson.Substring(rawJson.IndexOf("Wins") + 8);
+        var playerWins = stringWithoutID.Substring(0, stringWithoutID.IndexOf("}") - 1);
 
         loginData.playerName = playerName;
         loginData.playerPassword = playerPassword;
+        loginData.playerMaxScore = int.Parse(playerMaxScore);
+        loginData.playerWins = int.Parse(playerWins);
 
         return loginData;
 
@@ -71,5 +80,7 @@ public class MongoDBTest : MonoBehaviour
     {
         public string playerName {  get; set; }
         public string playerPassword { get; set; }
+        public int playerMaxScore {  get; set; }
+        public int playerWins { get; set; }
     }
 }
